@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Yangiliklar</title>
+</head>
+<body>
+
+<h1>Yangiliklar ro‘yxati</h1>
+
+{% for item in news %}
+    <div>
+        <h2>
+            <a href="{% url 'news_detail' item.slug %}">{{ item.title }}</a>
+        </h2>
+
+        {% if item.image %}
+            <img src="{{ item.image.url }}" alt="{{ item.title }}" width="300">
+        {% endif %}
+
+        <p>{{ item.body|truncatewords:20 }}</p>
+        <hr>
+    </div>
+{% empty %}
+    <p>Hozircha yangilik yo‘q</p>
+{% endfor %}
+
+</body>
+</html>

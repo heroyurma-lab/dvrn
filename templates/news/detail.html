@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ news.title }}</title>
+</head>
+<body>
+
+<h1>{{ news.title }}</h1>
+
+{% if news.image %}
+    <img src="{{ news.image.url }}" alt="{{ news.title }}" width="500">
+{% endif %}
+
+<p>{{ news.body }}</p>
+
+<a href="/">⬅ Orqaga</a>
+
+</body>
+</html>
